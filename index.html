@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Patient Registry Portal</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f3f4f6; margin: 0; padding: 40px; color: #333; }
+        .container { max-width: 600px; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 0 auto; }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 25px; font-size: 28px; }
+        h3 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-top: 25px; }
+        label { display: block; margin: 10px 0 5px; font-weight: 600; }
+        input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        button { width: 100%; padding: 12px; background-color: #3498db; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button:hover { background-color: #2980b9; }
+        .btn-connect { background-color: #2ecc71; margin-bottom: 20px; }
+        .btn-connect:hover { background-color: #27ae60; }
+        #walletAddress { text-align: center; font-weight: bold; color: #7f8c8d; margin-bottom: 20px; word-break: break-all; }
+        .box { padding: 12px; border-radius: 6px; font-weight: 500; margin-top: 10px; display: none; }
+        .info { background-color: #e8f4fd; color: #2c3e50; border: 1px solid #bee5eb; display: block; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; display: block; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; display: block; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏥 Patient Registry Portal</h1>
+    
+    <button id="connectBtn" class="btn-connect">🦊 Connect MetaMask Wallet</button>
+    <div id="walletAddress">Not Connected</div>
+
+    <div>
+        <h3>Register New Patient</h3>
+        <label for="patientIdInput">Patient Unique ID</label>
+        <input type="text" id="patientIdInput" placeholder="e.g. P-100, CNIC-Hashed, or Token">
+        <button id="registerBtn">Submit Registration to Blockchain</button>
+        <div id="statusBox" class="box"></div>
+    </div>
+
+    <div>
+        <h3>Verify / Retrieve Patient Record</h3>
+        <label for="searchIdInput">Enter Patient ID</label>
+        <input type="text" id="searchIdInput" placeholder="Enter ID to look up on-chain data">
+        <button id="searchBtn" style="background-color: #9b59b6;">Search Blockchain Records</button>
+        <div id="searchResultBox" class="box"></div>
+    </div>
+</div>
+<div>
+    <h3>🧠 AI Medical Assistant</h3>
+
+    <label for="aiPromptInput">Ask AI about patient / medical query</label>
+    <input type="text" id="aiPromptInput" placeholder="e.g. What does this diagnosis mean?">
+
+    <button id="aiBtn" style="background-color:#e67e22;">
+        Ask AI Agent
+    </button>
+
+    <div id="aiResultBox" class="box"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
